@@ -21,7 +21,7 @@ pygame-ce docs:
 - player lives reset for each wave
 - enemies shoot different types of bullets
 ## Core features
-### 1. Aliens
+### 1. [Aliens](https://github.com/Aiii-1111/com4023-pr1/wiki/Invaders)
 - must have 3 types
 - must move from side to side
 - fire at the player randomly
