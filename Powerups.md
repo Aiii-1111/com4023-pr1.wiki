@@ -1,10 +1,10 @@
-### Power-ups
+### Power-ups design
 - implemented somewhat similarly to the bullets
 - base `Powerup` class, inherits from `pygame.sprite.Sprite`
 - different types of powerup are implemented as a class that inherits from `Powerup`
 - tracked using a `PowerupManager` class which checks collisions and powerup effect timers
 
-#### Powerup design
+#### Powerup class
 **Attributes:**
 - rect  as a `pygame.Rect()`
 - color (hex value)
