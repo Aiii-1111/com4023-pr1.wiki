@@ -87,7 +87,7 @@ From here I was able to develop my code while merging any changes pushed to the 
 * [Aliens attack player](https://github.com/Aiii-1111/com4023-pr1/issues/7)
 * [add alien sprites](https://github.com/Aiii-1111/com4023-pr1/issues/14)
 
-## Challenges
+## Major Challenges
 ### Grid setup
 The first problem I faced was how to lay out the invaders in a grid. Since the original game used a 5x11 grid on a 4:3 aspect ratio, I had to write some code to determine the total height and width of the script as well as it's location on the screen.
 
@@ -95,4 +95,18 @@ Another issue I realised I would have is rendering each invader on the grid. I c
 #### Solution:
 I wrote a portion of code in `invaders.py` which would calculate the optimal width and height for each invader (assuming the gaps between invaders were 1/3 of their width) based on the screen resolution set in `config.py`. Then I used this to calculate the total width and height of the grid.
 
-I then wrote the `set_pos` function in the `Invader` class which would take the index of the selected invader in the 2D numpy array and map that into an x and y coordinate on the screen. These coordinates were calculated by `grid_x + x * (invader_w + gap_x)` and `grid_y + y * (invader_h + gap_y)` for x and y respectively.
+I then wrote the `set_pos` function in the `Invader` class which would take the index of the selected invader in the 2D numpy array and map that into an x and y coordinate on the screen. These coordinates were calculated by `grid_x + x * (invader_w + gap_x)` and `grid_y + y * (invader_h + gap_y)` for the x and y coordinates respectively.
+
+### Getting the invaders to move
+The next issue I faced was figuring out how I wanted the invaders to move. Since there were 55 invaders (excluding the boss which simply moves left to right), I needed a way to tell each one how far to move, what direction to move in and when to move. 
+
+#### Solution:
+Quickly searching on google, I found that the original game moved all of the invaders every 55 frames, so this is the value that I used.
+I also found that in the `main.py` file, a variable for recording the number of ticks (frames) that had passed was already being used, so I decided it would be easiest to pass this value into a function in invaders.py.
+
+I decided that the grid class should be the section of code to host the direction, speed and other related movement variables. This is because storing the variables in the invader class would only lead to duplicate variables for every invader, and would also require every single invader to have their direction and speed to be updated each time it was changed. Keeping the movement variables in the grid provided a much simpler solution as there would only ever be one grid object ever initialised at a time.
+
+After some testing, I realised that since the grid moves in steps instead of a constant smooth movement, developing a step counter for the current position of the grid (relative to the starting position) would be the easiest solution. 
+
+I also needed to find a way for the grid to decide when the invaders hit the side of the screen and to move down. I originally planned on a solution that would calculate the number of steps needed to reach the side of the wall. But I then realised that since the resolution is unlikely to change, the simpler solution would simply be to test how many steps it takes to reach the end of the wall and then hard code it into the program (this was found to be 6 steps initially and 12 steps every other time). Once again, the invader positions would be updated using this value:
+`set_pos(c + self.stepx, r + self.stepy)`
