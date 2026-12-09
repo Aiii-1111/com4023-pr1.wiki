@@ -1,4 +1,4 @@
-## Game loop
+****# Game loop Logic
 **every time the game is (re)started, the following variables need to be (re)set:**
 - score (= 0)
 - player health (= 3)
@@ -31,7 +31,8 @@
 - player movement along x axis (using arrow keys)
 - player shooting (using spacebar)
 - quitting
-## Game over and Restart
+
+# Game over and Restart
 the game should end when `player.lives == 0`
 
 **while the game is over:**
