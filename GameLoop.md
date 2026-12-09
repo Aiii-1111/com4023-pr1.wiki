@@ -1,4 +1,4 @@
-****# Game loop Logic
+# Game loop Logic
 **every time the game is (re)started, the following variables need to be (re)set:**
 - score (= 0)
 - player health (= 3)
