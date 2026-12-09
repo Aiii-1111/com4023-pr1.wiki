@@ -11,13 +11,13 @@ I initially struggled with deciding how to go about implementing the barriers in
 1. use static images that change when the barriers detect a collision the disappear when barrier health reaches 0
 2. let a section of the barrier degrade/ disappear within a certain radius from where the bullet collided with the barrier
 
-I felt that the most appropriate way to implement the barriers would be using option 1 for 3 reasons. This appeared to be the method used in reference materials/ existing solutions  (linked in [assignment overview](https://github.com/Aiii-1111/com4023-pr1/wiki). There were also time constraints caused by delays in ensuring that the bullet collision detection was fully functional. I also felt that drawing out sprite images for the barriers would have an equally positive impact on the game's aesthetics as option 2
+I felt that the most appropriate way to implement the barriers would be using option 1 for 3 reasons. This appeared to be the method used in reference materials/ existing solutions  (linked in [[assignment overview](https://github.com/Aiii-1111/com4023-pr1/wiki/Barriers/_edit#Assignment-overview)](#Assignment-overview)). There were also time constraints caused by delays in ensuring that the bullet collision detection was fully functional. I also felt that drawing out sprite images for the barriers would have an equally positive impact on the game's aesthetics as option 2
 
 several issues were opened on GitHub as part of the add-barriers milestone, to help keep track of general development progress
 
 ## Class Design
 - barriers are implemented as 4 clusters of individual "barrier blocks"
-- barrier blocks can inherit from pygame-ce builtin sprite class
+- barrier blocks inherit from pygame-ce builtin sprite class
 ### BarrierBlock class
 **Attributes:**
 - health is initially set to 5.
@@ -44,7 +44,6 @@ self.rect = pygame.Rect(x, y, self.size, self.size)
         self.health -= 1
 
         hit_sound.play()
-
         if self.health >= 1:
 
             self.image = pygame.image.load(
