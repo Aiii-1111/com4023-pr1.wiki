@@ -12,7 +12,10 @@ I chose to use these powerups as I thought they would give the player an excitin
 In a future update of the game, it may be worth adding an option to disable powerups to further increase the difficulty of the game.
 
 One challenge faced when implementing powerups was deciding how to reliably ensure that effects on the player were temporary and the player was reset to its original state after a set period of time.
-one method considered was creating a `Timer` class, an instance of which would be set as an attribute of the bullet once the bullet collided with the player. As I began to actually develop the feature, It became apparent that a whole class just for the timer and that it would be more efficient to allow the powerup manager to keep track of the time expiry
+one method considered was creating a `Timer` class, an instance of which would be set as an attribute of the power once the powerup collided with the player. As I began to actually develop the feature, It became apparent that a whole class just for the timer and that it would be more efficient to allow the powerup manager to keep track of the time expiry
+
+I did consider handling effect stacking, but effects that do have an expiry limit will expire before a new powerup is spawned and collected
+The player can stack health above 3, I decided to allow this behaviour for now, to allow players to make full use of the powerup type, however this may also be worth adding in a setting for in the future for players who prefer a higher difficulty level
 
 ## Class Design
 
@@ -65,7 +68,7 @@ def on_collide(self):
 - attributes are inherited from parent class, only the color is uniquely defined here
 
 **Methods and functions**:
-`on_collision`
+`on_collide`
 - overrides parent class method
 - sprite is killed from current group
 - has effect on player (eg health += 1 or increases speed)
@@ -113,7 +116,7 @@ powerup_ids = (1, 2)
 `spawn_powerup`
  - spawns powerups at regular time intervals
  - uses random module to select a powerup_id and instantiate a corresponding powerup object
- - can be easily extended to include other types of powerup using the switch case statement 
+ - can be relatively easily extended to include other types of powerup using the switch case statement 
 
 ```
         if ticks % 1200 == 0:
