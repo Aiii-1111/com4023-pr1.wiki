@@ -11,6 +11,7 @@ invaders are reduced in number (from being shot)"
 - base `Invader` class, inherits from `pygame.sprite.Sprite`
 - different types of invader are implemented as a class that inherits from `Invader`
 - tracked using a `Grid` class which tracks, positions, movement, firing of bullets etc
+- The `Boss` class is the only invader which does not inherit from the `Invader` class. This is due to a mix of time constraints and the fact that this invader is unique compared to the rest of the invaders.
 
 #### Invader class
 **Attributes:**
@@ -56,6 +57,26 @@ invaders are reduced in number (from being shot)"
 
 `render_all`
 - render all not dead invaders
+
+#### Boss class
+**Attributes:**
+- point value (different for each type)
+- health 
+- image (different for each type)
+- dead (bool to determine if an invader should be rendered or not)
+
+**Methods and functions:**
+
+`take_damage`
+- so that invaders are destroyed when the collide with player bullets
+- `kill()` sprite from group
+
+`shoot`
+- fire bullets at the player at regular intervals
+
+`move`
+- enables the invader to move across the screen constantly
+
 # Implementation
 I started by creating a branch called [invader-enemies](https://github.com/Aiii-1111/com4023-pr1/tree/invader-enemies) from the [staging](https://github.com/Aiii-1111/com4023-pr1/tree/staging) branch.
 From here I was able to develop my code while merging any changes pushed to the staging branch from my team.
