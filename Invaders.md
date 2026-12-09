@@ -86,3 +86,13 @@ From here I was able to develop my code while merging any changes pushed to the 
 * [Add aliens](https://github.com/Aiii-1111/com4023-pr1/issues/5)
 * [Aliens attack player](https://github.com/Aiii-1111/com4023-pr1/issues/7)
 * [add alien sprites](https://github.com/Aiii-1111/com4023-pr1/issues/14)
+
+## Challenges
+### Grid setup
+The first problem I faced was how to lay out the invaders in a grid. Since the original game used a 5x11 grid on a 4:3 aspect ratio, I had to write some code to determine the total height and width of the script as well as it's location on the screen.
+
+Another issue I realised I would have is rendering each invader on the grid. I could easily add the invaders to a numpy array representing the grid, but translating their positions in the array to a position in the grid on the screen would be another issue.
+#### Solution:
+I wrote a portion of code in `invaders.py` which would calculate the optimal width and height for each invader (assuming the gaps between invaders were 1/3 of their width) based on the screen resolution set in `config.py`. Then I used this to calculate the total width and height of the grid.
+
+I then wrote the `set_pos` function in the `Invader` class which would take the index of the selected invader in the 2D numpy array and map that into an x and y coordinate on the screen. These coordinates were calculated by `grid_x + x * (invader_w + gap_x)` and `grid_y + y * (invader_h + gap_y)` for x and y respectively.
