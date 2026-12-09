@@ -26,11 +26,3 @@ similar to `detect_playerbullet_collisions`
 	1. barriers
 	2. player
 - deteriorates health accordingly
-### Barrier
-- barriers can be implemented as 4 clusters of individual "barrier blocks"
--  barrier blocks can inherit from pygame-ce builtin sprite class
-#### BarrierBlock class
-**Attributes:**
-- health = 5
-- size = 25
-- position (x,y)
