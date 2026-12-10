@@ -174,3 +174,108 @@ powerup_ids = (1, 2)
 
 `update_all`
 - simply updates the position of each powerup in all_active_powerups and draws them to the screen
+
+# Testing
+to ensure that the powerups work correctly, the following 4 conditions need to be met:
+1. powerups spawn at random x positions
+2. powerups collide with the player
+3. powerups affect the player's attributes
+4. powerup effects expire correctly where needed
+## Do powerups spawn at random x positions?
+when spawning a powerup, the python random module is used to generate a random x position:
+
+```
+x = random.randint(50, config.SCRN_WIDTH - 50)
+```
+## Do powerups collide with the player?
+powerup collision with the player is detected by the powerup manager similarly to collisions in bullet.py
+
+```
+@class method
+def detect_collisions(cls, player):
+
+        hits = []
+
+        hits.extend(pygame.sprite.spritecollide(player, cls.all_active_powerups, True))
+
+  
+
+        for obj in hits:
+
+            obj.on_collide(player, cls.powerup_expiry_timers)
+```
+
+## Do powerups affect the player's attributes?
+the oncollide method for each powerup specifies how the player should be affected
+
+for the HealthUp powerup:
+```
+def on_collide(self, player, expiry_group):
+
+        player.speed = 5
+
+        # remove from active powerups
+
+        super().on_collide()
+
+        # add to expiry check group
+
+        expiry_group.add(self)
+```
+
+for the SpeedUp powerup
+```
+def on_collide(self, player, *args):
+
+        player.health += 1
+
+        super().on_collide()
+```
+
+## Do powerup effects expire correctly where needed?
+when a temporary effect powerup collides with the player, they are moved to a `pygame.sprite.Group()` to track expiry:
+```
+powerup_expiry_timers = pygame.sprite.Group()
+
+# In the powerup on_collide method, where expiry group is passed as a parameter:
+# add to expiry check group
+        expiry_group.add(self)
+```
+
+the powerup will then iterate through all the powerup timers, removing the effect (by running the) when the expiry reaches 0:
+
+```
+    def check_powerup_expiry(cls, player):
+
+        for timer in cls.powerup_expiry_timers:
+
+            timer.expiry -= 1
+
+            if timer.expiry <= 1:
+
+                timer.on_expiry(player)
+```
+
+```
+def on_expiry(self, player):
+
+        self.kill()
+        
+        # the player is reset to normal
+
+        player.speed = 3
+```
+
+maybe in the future, it would be better to store the player's default speed in config.py as a constant to avoid discrepancies between files if the default player speed were to be changed
+## Evidence
+the success of all the above testing conditions can be seen in the following clips:
+
+for the speedup powerup
+
+https://github.com/user-attachments/assets/bbdc0237-7494-47de-87fd-67f554284db4
+
+
+for the healthup powerup
+
+https://github.com/user-attachments/assets/869be01f-18ea-47ad-aeeb-8d52d6979484
+
