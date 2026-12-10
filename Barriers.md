@@ -61,7 +61,7 @@ self.rect = pygame.Rect(x, y, self.size, self.size)
 
 ### Barrier class
 **Attributes:**
-- sub_blocks are implemented as a `pygame.sprite.Group()`, containing instances of BarrierBlock that make up the full barrier)
+- sub_blocks are implemented as a `pygame.sprite.Group()`, containing instances of BarrierBlock that make up the full barrier
 - the anchor point is a pair of x,y coordinates to represent the bottom left corner of the barrier. These properties are encapsulated to avoid being changed when used in the `new_barrier_cluster()` method
 - the shape attribute is a 2d list of booleans to determine if a barrier block should be instantiated at a certain position relative to the anchor point
 ```
