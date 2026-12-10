@@ -117,3 +117,91 @@ for block in self.sub_blocks:
 
             surface.blit(block.image, block.rect)
 ```
+
+# Testing
+
+- In order to check that the barriers are fully functional, 3 conditions need to be fulfilled:
+
+1. Are there 4 barriers?
+2. Do the barriers have the correct shape?
+3. Do barrier images update after colliding with the bullets?
+## Are there 4 barriers?
+
+within main.py, the following code is run
+- to instantiate the barriers during game setup
+```
+    # setting up barriers
+
+    barrier_x = SCRN_WIDTH / 8
+
+    barrier_y = SCRN_HEIGHT - 200
+
+    barrier_list = []
+
+    for i in range(4):
+
+        barrier_list.append(Barrier(x=barrier_x, y=barrier_y))
+
+        barrier_list[i].new_barrier_cluster()
+
+        barrier_x += SCRN_WIDTH / 5
+```
+- to continuously update the barriers
+```
+        for b in barrier_list:
+
+            b.draw_barrier(surface=screen)
+```
+
+which successfully results in 4 barriers being drawn to the screen:
+
+<img width="754" height="154" alt="image" src="https://github.com/user-attachments/assets/61db4961-4f14-4db5-9494-eb157505ef2c" />
+
+
+## Do the barriers have the correct shape?
+- in barrier.py, the barrier has the following `shape` attribute
+```
+        self.shape = [
+
+            [0, 1, 1, 1, 0],
+
+            [1, 1, 1, 1, 1],
+
+            [1, 0, 0, 0, 1],
+
+        ]
+```
+
+in the main game, the barriers are output with the following shape, which matches the shape given in the array:
+
+<img width="243" height="160" alt="image" src="https://github.com/user-attachments/assets/246e77db-e4e2-4601-91e8-1499e3f1abd8" />
+
+
+## Do barrier images update after colliding with the bullets?
+- this test ties in with code from bullet.py, which is how collision detections are managed
+- when a collision is detected, the  `take_damage()` method should be called to update the health and image
+```
+    def take_damage(self):
+
+        self.health -= 1
+
+        hit_sound.play()
+
+        if self.health >= 1:
+
+            self.image = pygame.image.load(
+
+                f"assets/barrierSprites/health{self.health}.png"
+
+            )
+
+  
+
+        elif self.health < 1:
+
+            self.kill()
+```
+- once the barrier health reaches 0, barrier block should disappear
+- also the fact that barrier blocks from the top *and* bottom half of the barrier degrade & update image show that the barriers interact with both invader and player bullets
+
+<img width="170" height="127" alt="image" src="https://github.com/user-attachments/assets/21fac2b8-c32e-48ae-8995-9a6e6cc901bb" />
