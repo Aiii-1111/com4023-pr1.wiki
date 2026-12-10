@@ -271,11 +271,13 @@ maybe in the future, it would be better to store the player's default speed in c
 the success of all the above testing conditions can be seen in the following clips:
 
 for the speedup powerup
+here we can see the player collides with the powerup, the speed increases for a few seconds before returning to normal
 
 https://github.com/user-attachments/assets/bbdc0237-7494-47de-87fd-67f554284db4
 
 
 for the healthup powerup
+here we can see the player collides with the powerup, the player's health increments by 1
 
 https://github.com/user-attachments/assets/869be01f-18ea-47ad-aeeb-8d52d6979484
 
